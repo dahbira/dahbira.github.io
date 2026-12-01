@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toheeb Adigun Gbolahan — SOC Analyst</title>
+<meta name="description" content="Portfolio of Toheeb Adigun Gbolahan — aspiring SOC Analyst. SIEM, threat detection, network security labs. Lagos, Nigeria. Open to remote roles worldwide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@450;550;650&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg: oklch(0.145 0.005 155);          /* near-black, green-tinted */
+  --bg-2: oklch(0.185 0.008 155);
+  --line: oklch(0.28 0.012 155);         /* partition borders */
+  --text: oklch(0.82 0.02 155);          /* #ccc-ish */
+  --text-dim: oklch(0.55 0.015 155);     /* #666-ish */
+  --phos: oklch(0.87 0.24 155);          /* phosphor green #00F48E */
+  --phos-dim: oklch(0.87 0.24 155 / 0.1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'JetBrains Mono','Space Mono',ui-monospace,monospace;
+  font-size:15px;line-height:1.65;font-weight:450;
+  color:var(--text);background:var(--bg);
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:'onum','liga';
+}
+::selection{background:var(--phos);color:var(--bg)}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--phos)}
+a,button{transition:color 150ms ease-out,background-color 150ms ease-out,opacity 150ms ease-out;cursor:pointer}
+:focus-visible{outline:2px solid var(--phos);outline-offset:2px}
+.mono-display{font-family:'Space Mono','JetBrains Mono',ui-monospace,monospace}
+.dim{color:var(--text-dim)}
+.phos{color:var(--phos)}
+
+/* ---------- CRT layers ---------- */
+.scanlines{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,#000 2px 3px)}
+.vignette{position:fixed;inset:0;z-index:49;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,oklch(0.08 0.004 155 / .55) 100%)}
+
+/* ---------- boot sequence ---------- */
+#boot{position:fixed;inset:0;z-index:100;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity 600ms ease-out}
+#boot.done{opacity:0;pointer-events:none}
+#bootlog{width:min(560px,88vw);font-size:14px;line-height:2;white-space:pre-wrap}
+#bootlog .cursor{display:inline-block;width:.6em;height:1.1em;background:var(--phos);
+  vertical-align:-0.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#bootskip{position:absolute;bottom:32px;right:32px;background:none;border:1px solid var(--line);
+  color:var(--text-dim);font:inherit;font-size:12px;padding:10px 18px;letter-spacing:.08em;min-height:44px}
+#bootskip:hover{color:var(--phos);border-color:var(--phos)}
+
+/* ---------- frame ---------- */
+.site{max-width:1180px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+section{border-bottom:1px solid var(--line)}
+.cell{padding:28px 24px}
+@media(min-width:750px){.cell{padding:40px 44px}}
+
+/* ---------- header ---------- */
+header.site-head{position:sticky;top:0;z-index:40;background:var(--bg);
+  border-bottom:1px solid var(--line);display:flex;justify-content:space-between;
+  align-items:center;padding:0 24px;height:56px;gap:16px;flex-wrap:nowrap}
+.brand{font-weight:650;letter-spacing:.04em;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{font-size:12.5px;letter-spacing:.06em;color:var(--text-dim);
+  padding:10px 12px;min-height:44px;display:inline-flex;align-items:center}
+nav a::before{content:'>';color:var(--phos);margin-right:6px;opacity:0;transition:opacity 150ms}
+nav a:hover{color:var(--phos)}
+nav a:hover::before{opacity:1}
+#clock{font-size:12px;color:var(--text-dim);letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:749px){
+  #clock{display:none}.brand{font-size:13px}
+  header.site-head{height:auto;padding:8px 16px;flex-direction:column;align-items:stretch;gap:2px}
+  nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  nav a{padding:8px 10px;white-space:nowrap}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 24px 64px}
+@media(min-width:750px){.hero{padding:120px 44px 96px}}
+.kicker{font-size:12.5px;letter-spacing:.18em;color:var(--phos);text-transform:uppercase}
+.hero h1{font-family:'Space Mono',monospace;font-weight:700;
+  font-size:clamp(2.4rem,8vw,5rem);line-height:1.02;letter-spacing:-.01em;
+  text-transform:uppercase;margin:20px 0 8px;
+  text-shadow:0 0 18px oklch(0.87 0.24 155 / .25)}
+.hero .tagline{font-size:clamp(1rem,2.6vw,1.3rem);color:var(--text-dim);margin-top:10px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tag{border:1px solid var(--line);padding:8px 14px;font-size:12.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--text);min-height:44px;display:inline-flex;align-items:center}
+.tag::before{content:'>';color:var(--phos);margin-right:8px}
+.statusline{margin-top:36px;font-size:13px;color:var(--text-dim)}
+.statusline b{color:var(--phos);font-weight:550}
+
+/* ---------- section heads ---------- */
+.shead{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  border-bottom:1px solid var(--line)}
+.shead h2{font-family:'Space Mono',monospace;font-size:clamp(1.15rem,2.4vw,1.5rem);
+  font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.shead .idx{font-size:12px;color:var(--text-dim);letter-spacing:.1em}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;gap:0}
+@media(min-width:750px){.about-grid{grid-template-columns:1fr 1fr}
+.about-grid>div+div{border-left:1px solid var(--line)}}
+.about-grid p{margin-bottom:1em;max-width:62ch}
+.about-grid p:last-child{margin-bottom:0}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:13.5px}
+.kv dt{color:var(--text-dim)}.kv dd{color:var(--text)}
+
+/* ---------- skills ---------- */
+.skillgrid{display:grid;grid-template-columns:1fr;border-top:0}
+@media(min-width:750px){.skillgrid{grid-template-columns:1fr 1fr}
+.skillgrid>div:nth-child(even){border-left:1px solid var(--line)}
+.skillgrid>div:nth-child(n+3){border-top:1px solid var(--line)}}
+.skillgrid h3{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--phos);font-weight:550;margin-bottom:14px}
+.skillgrid ul{list-style:none}
+.skillgrid li{font-size:14px;padding:3px 0;color:var(--text)}
+.skillgrid li::before{content:'—';color:var(--text-dim);margin-right:8px}
+
+/* ---------- experience ---------- */
+.xp{border-bottom:1px solid var(--line)}
+.xp:last-child{border-bottom:0}
+.xp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.xp-head h3{font-family:'Space Mono',monospace;font-size:1.05rem;font-weight:700}
+.xp-head .org{color:var(--phos);font-size:14px}
+.xp .when{font-size:12.5px;color:var(--text-dim);letter-spacing:.08em}
+.xp ul{list-style:none;margin-top:16px}
+.xp li{font-size:14px;padding:5px 0 5px 22px;position:relative;color:var(--text);max-width:70ch}
+.xp li::before{content:'>';position:absolute;left:0;color:var(--phos)}
+
+/* ---------- projects ---------- */
+.proj{display:block;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.proj:last-child{border-bottom:0}
+.proj .inner{display:grid;grid-template-columns:1fr;gap:10px;padding:28px 24px;position:relative;z-index:1}
+@media(min-width:750px){.proj .inner{grid-template-columns:110px 1fr auto;gap:24px;align-items:baseline;padding:34px 44px}}
+.proj .pid{font-size:12px;color:var(--text-dim);letter-spacing:.12em}
+.proj h3{font-family:'Space Mono',monospace;font-size:clamp(1.05rem,2.4vw,1.35rem);
+  font-weight:700;letter-spacing:0}
+.proj p{font-size:13.5px;color:var(--text-dim);margin-top:6px;max-width:64ch}
+.proj .stack{font-size:12px;color:var(--text-dim);letter-spacing:.06em;text-align:right;white-space:nowrap}
+@media(max-width:749px){.proj .stack{text-align:left}}
+.proj .visit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:var(--phos);color:var(--bg);font-weight:700;letter-spacing:.2em;font-size:13px;
+  text-transform:uppercase;opacity:0;transition:opacity 500ms ease-out;z-index:2}
+.proj:hover .visit,.proj:focus-visible .visit{opacity:1}
+.proj .badge{display:inline-block;border:1px solid var(--phos);color:var(--phos);
+  font-size:11px;letter-spacing:.12em;padding:2px 8px;margin-left:10px;vertical-align:middle;text-transform:uppercase}
+.proj.soon{cursor:default}
+.proj.soon .visit{display:none}
+.proj.soon:hover h3{color:var(--text)}
+
+/* ---------- contact ---------- */
+.contact-grid{display:grid;gap:0}
+@media(min-width:750px){.contact-grid{grid-template-columns:1fr 1fr}
+.contact-grid>div+div{border-left:1px solid var(--line)}}
+.clink{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  border:1px solid var(--line);padding:16px 18px;margin-bottom:12px;min-height:44px;font-size:14px}
+.clink:hover{border-color:var(--phos)}
+.clink .arrow{color:var(--phos)}
+.contact-grid .note{font-size:13px;color:var(--text-dim);max-width:56ch}
+
+/* ---------- footer ---------- */
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  padding:24px;font-size:12px;color:var(--text-dim);letter-spacing:.06em}
+footer a{color:var(--text-dim)}footer a:hover{color:var(--phos)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  #boot{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- boot sequence -->
+<div id="boot" role="status" aria-label="Loading portfolio">
+  <pre id="bootlog"><span class="phos">root@soc</span><span class="dim">:~$</span> <span id="boottext"></span><span class="cursor" aria-hidden="true"></span></pre>
+  <button id="bootskip" type="button">skip —&gt;</button>
+</div>
+
+<header class="site-head">
+  <a class="brand" href="#top">TOHEEB<span class="phos">://</span>ADIGUN</a>
+  <nav aria-label="Primary">
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#experience">training</a>
+    <a href="#projects">projects</a>
+    <a href="#contact">contact</a>
+  </nav>
+  <span id="clock" aria-hidden="true">--:--:-- WAT</span>
+</header>
+
+<main class="site" id="top">
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Introduction">
+    <p class="kicker">// security operations · lagos, nigeria</p>
+    <h1>Toheeb Adigun<br>Gbolahan<span class="phos">_</span></h1>
+    <p class="tagline">Aspiring SOC Analyst — monitoring, triage, detection. I build the lab, break it, and document everything.</p>
+    <div class="tags" role="list">
+      <span class="tag" role="listitem">SIEM · Splunk / Wazuh / ELK</span>
+      <span class="tag" role="listitem">Threat Detection</span>
+      <span class="tag" role="listitem">Network Analysis</span>
+      <span class="tag" role="listitem">Incident Triage</span>
+    </div>
+    <p class="statusline"><b>status:</b> open_to_work = <b>true</b> · target: SOC Analyst / IT Support · remote, worldwide</p>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="shead cell"><h2 id="about-h">About</h2><span class="idx">[ 01 ]</span></div>
+    <div class="about-grid">
+      <div class="cell">
+        <p>Cybersecurity trainee and intern at MAPELEAD Limited, Lagos — currently completing a 120-hour, lab-based program covering security operations, network defense, ethical hacking, and digital forensics.</p>
+        <p>I learn by building: a hardened two-VM lab on an isolated subnet, vulnerability assessments with CVSS-rated findings, and a growing SOC monitoring stack. Every project ends the same way — tested, documented, and pushed to GitHub.</p>
+      </div>
+      <div class="cell">
+        <dl class="kv">
+          <dt>location</dt><dd>Lagos, Nigeria (6.5244° N, 3.3792° E)</dd>
+          <dt>training</dt><dd>MAPELEAD · 120h cybersecurity program</dd>
+          <dt>cert_path</dt><dd>CompTIA Security+ (SY0-701) — in progress</dd>
+          <dt>practice</dt><dd>TryHackMe · HackTheBox · CTFs</dd>
+          <dt>seeking</dt><dd>Entry-level SOC Analyst / IT Support</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <div class="shead cell"><h2 id="skills-h">Toolkit</h2><span class="idx">[ 02 ]</span></div>
+    <div class="skillgrid">
+      <div class="cell">
+        <h3>// security monitoring</h3>
+        <ul><li>Splunk</li><li>Wazuh</li><li>ELK Stack</li><li>Log analysis &amp; alert triage</li><li>Incident response fundamentals</li></ul>
+      </div>
+      <div class="cell">
+        <h3>// networking</h3>
+        <ul><li>TCP/IP · DNS</li><li>Subnetting / VLSM</li><li>Wireshark packet analysis</li><li>Routing &amp; gateway logic</li></ul>
+      </div>
+      <div class="cell">
+        <h3>// offensive &amp; assessment</h3>
+        <ul><li>Nmap · Nessus · OpenVAS</li><li>Kali Linux · Burp Suite</li><li>Metasploit (sandboxed labs)</li><li>CVSS v3.1 rating &amp; reporting</li></ul>
+      </div>
+      <div class="cell">
+        <h3>// systems &amp; method</h3>
+        <ul><li>Windows 11 · Ubuntu / Kali</li><li>VirtualBox · Netplan · UFW</li><li>PowerShell · Bash</li><li>MITRE ATT&amp;CK awareness</li><li>Documentation &amp; reporting</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="xp-h">
+    <div class="shead cell"><h2 id="xp-h">Training &amp; Experience</h2><span class="idx">[ 03 ]</span></div>
+    <div class="xp cell">
+      <div class="xp-head">
+        <h3>Cybersecurity Trainee &amp; Intern <span class="org">@ MAPELEAD Limited</span></h3>
+        <span class="when">2025 — PRESENT · LAGOS</span>
+      </div>
+      <ul>
+        <li>Intensive 120-hour program: ethical hacking, network defense, digital forensics, and security operations in simulated SOC team environments.</li>
+        <li>Practical networking training — IPv4/IPv6 addressing, subnetting/VLSM, MAC vs IP vs port identification, LAN/WAN routing behaviour.</li>
+        <li>Professional incident-handling method applied to lab scenarios: symptom → scope → impact → evidence — mirroring real SOC triage.</li>
+        <li>Guided labs in network scanning, vulnerability identification, and traffic analysis with Nmap and Wireshark, documented in structured reports.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="proj-h">
+    <div class="shead cell"><h2 id="proj-h">Lab Work</h2><span class="idx">[ 04 ]</span></div>
+
+    <a class="proj" href="https://github.com/dahbira/virtualized-lab-portfolio" target="_blank" rel="noopener">
+      <div class="inner">
+        <span class="pid">LAB—01</span>
+        <div>
+          <h3>Virtualized Lab — Windows + Linux<span class="badge">verified</span></h3>
+          <p>Secure two-VM environment in VirtualBox: static addressing on an isolated 192.168.1.0/24 segment, host firewalls denying inbound, key-only SSH, NLA-enforced RDP — verified end to end.</p>
+        </div>
+        <span class="stack">VirtualBox · Netplan · UFW · PowerShell</span>
+      </div>
+      <span class="visit" aria-hidden="true">open repo [ → ]</span>
+    </a>
+
+    <a class="proj" href="https://github.com/dahbira/vulnerability-assessment-lab" target="_blank" rel="noopener">
+      <div class="inner">
+        <span class="pid">LAB—02</span>
+        <div>
+          <h3>Vulnerability Assessment<span class="badge">in progress</span></h3>
+          <p>Client-style assessment of the lab network — Nmap + Nessus/OpenVAS scanning, CVSS v3.1-rated findings, prioritized remediation plan, hardening validation.</p>
+        </div>
+        <span class="stack">Nmap · Nessus · OpenVAS · CVSS</span>
+      </div>
+      <span class="visit" aria-hidden="true">open repo [ → ]</span>
+    </a>
+
+    <a class="proj" href="https://github.com/dahbira/cloud-security-assessment" target="_blank" rel="noopener">
+      <div class="inner">
+        <span class="pid">LAB—03</span>
+        <div>
+          <h3>Cloud Security Assessment — FinTrust Bank<span class="badge">complete</span></h3>
+          <p>Case study of a cloud portal migration with exposed admin access, public storage, and a shared admin account: prioritised findings, hardened target architecture with diagrams, shared responsibility mapping, and a verification plan.</p>
+        </div>
+        <span class="stack">IAM · VPC · WAF · KMS</span>
+      </div>
+      <span class="visit" aria-hidden="true">open repo [ → ]</span>
+    </a>
+
+    <div class="proj soon" aria-label="Home SOC Lab — upcoming project">
+      <div class="inner">
+        <span class="pid">LAB—04</span>
+        <div>
+          <h3>Home SOC Lab — Wazuh Detection Stack<span class="badge">building</span></h3>
+          <p>Extending the lab into a working SOC: Wazuh manager on the Ubuntu server, Windows agent onboarding, simulated attacks, full detection timeline documented.</p>
+        </div>
+        <span class="stack">Wazuh · Sysmon · ELK</span>
+      </div>
+    </div>
+
+    <a class="proj" href="https://github.com/dahbira" target="_blank" rel="noopener">
+      <div class="inner">
+        <span class="pid">LAB—05</span>
+        <div>
+          <h3>SOC Practice Write-ups</h3>
+          <p>TryHackMe / HackTheBox walkthroughs — SIEM investigations, phishing analysis, blue-team detection workflows. Published as rooms are completed.</p>
+        </div>
+        <span class="stack">TryHackMe · HackTheBox</span>
+      </div>
+      <span class="visit" aria-hidden="true">open profile [ → ]</span>
+    </a>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="shead cell"><h2 id="contact-h">Contact</h2><span class="idx">[ 05 ]</span></div>
+    <div class="contact-grid">
+      <div class="cell">
+        <a class="clink" href="mailto:teegoldkbs97@gmail.com"><span>teegoldkbs97@gmail.com</span><span class="arrow" aria-hidden="true">[ → ]</span></a>
+        <a class="clink" href="https://github.com/dahbira" target="_blank" rel="noopener"><span>github.com/dahbira</span><span class="arrow" aria-hidden="true">[ → ]</span></a>
+        <a class="clink" href="https://www.linkedin.com/in/toheeb-adigun-a57864380" target="_blank" rel="noopener"><span>linkedin.com/in/toheeb-adigun</span><span class="arrow" aria-hidden="true">[ → ]</span></a>
+        <a class="clink" href="tel:+2348162431291"><span>+234 816 243 1291</span><span class="arrow" aria-hidden="true">[ → ]</span></a>
+        <a class="clink" href="https://wa.me/2348162431291" target="_blank" rel="noopener"><span>WhatsApp — chat now</span><span class="arrow" aria-hidden="true">[ → ]</span></a>
+      </div>
+      <div class="cell">
+        <p class="note">Recruiters: I'm ready for Tier-1 SOC triage from day one — alert investigation, log analysis, structured documentation, and a home lab I built myself. Fastest reply is by email.</p>
+        <p class="note" style="margin-top:16px">Response time: &lt; 24h · Timezone: WAT (UTC+1) · Overlap with EU/US mornings.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>© 2026 TOHEEB ADIGUN GBOLAHAN</span>
+  <span>6.5244° N, 3.3792° E — LAGOS, NG</span>
+  <a href="#top">back_to_top [ ↑ ]</a>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- clock (WAT = UTC+1) ---- */
+  var clock = document.getElementById('clock');
+  function tick(){
+    var now = new Date(Date.now() + (60 + new Date().getTimezoneOffset()) * 60000);
+    var p = function(n){ return String(n).padStart(2,'0'); };
+    clock.textContent = p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds()) + ' WAT';
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- boot sequence ---- */
+  var boot = document.getElementById('boot');
+  var text = document.getElementById('boottext');
+  var skip = document.getElementById('bootskip');
+  if (reduce) { boot.classList.add('done'); boot.remove(); return; }
+
+  var script = [
+    'run portfolio.sys',
+    'load core.module ......... 100%',
+    'verify integrity ......... OK',
+    'mount /skills /projects .. OK',
+    'establish uplink ......... LAGOS, NG',
+    '',
+    '> access granted_'
+  ];
+  var li = 0, ci = 0, out = '', timer = null;
+  function finish(){
+    if (timer) { clearTimeout(timer); timer = null; }
+    boot.classList.add('done');
+    setTimeout(function(){ boot.remove(); }, 650);
+  }
+  function type(){
+    if (li >= script.length) { timer = setTimeout(finish, 500); return; }
+    var line = script[li];
+    if (ci <= line.length) {
+      text.textContent = out + line.slice(0, ci);
+      ci++; timer = setTimeout(type, 16);
+    } else {
+      out += line + '\n'; li++; ci = 0;
+      timer = setTimeout(type, 120);
+    }
+  }
+  skip.addEventListener('click', finish);
+  document.addEventListener('keydown', function esc(e){ if (e.key === 'Escape') finish(); });
+  type();
+})();
+</script>
+</body>
+</html>
