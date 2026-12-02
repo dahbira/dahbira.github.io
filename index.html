@@ -43,6 +43,10 @@ a,button{transition:color 150ms ease-out,background-color 150ms ease-out,opacity
 .vignette{position:fixed;inset:0;z-index:49;pointer-events:none;
   background:radial-gradient(ellipse at center,transparent 55%,oklch(0.08 0.004 155 / .55) 100%)}
 
+/* ---------- matrix rain ---------- */
+#rain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.7}
+header.site-head,main.site,footer{position:relative;z-index:1}
+
 /* ---------- boot sequence ---------- */
 #boot{position:fixed;inset:0;z-index:100;background:var(--bg);
   display:flex;align-items:center;justify-content:center;
@@ -182,6 +186,7 @@ footer a{color:var(--text-dim)}footer a:hover{color:var(--phos)}
 </head>
 <body>
 
+<canvas id="rain" aria-hidden="true"></canvas>
 <div class="scanlines" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 
@@ -388,6 +393,53 @@ footer a{color:var(--text-dim)}footer a:hover{color:var(--phos)}
     clock.textContent = p(now.getHours()) + ':' + p(now.getMinutes()) + ':' + p(now.getSeconds()) + ' WAT';
   }
   tick(); setInterval(tick, 1000);
+
+  /* ---- matrix rain ---- */
+  var rainCanvas = document.getElementById('rain');
+  var rctx = rainCanvas.getContext('2d');
+  var COLS = [], FS = 16, CW = 0, rafId = null, lastFrame = 0;
+  var GLYPHS = 'アイウエオカキクケコサシスセソ0123456789ABCDEF<>/#$%&*+-=';
+  function rainSize(){
+    rainCanvas.width = window.innerWidth;
+    rainCanvas.height = window.innerHeight;
+    CW = Math.ceil(rainCanvas.width / FS);
+    COLS = [];
+    for (var i = 0; i < CW; i++) {
+      COLS.push({ y: Math.random() * -rainCanvas.height, speed: 0.6 + Math.random() * 1.4 });
+    }
+    rctx.fillStyle = '#0a0f0d';
+    rctx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+  }
+  function rainStep(ts){
+    rafId = requestAnimationFrame(rainStep);
+    if (ts - lastFrame < 50) return; /* ~20fps is enough */
+    lastFrame = ts;
+    rctx.fillStyle = 'rgba(10,15,13,0.14)';
+    rctx.fillRect(0, 0, rainCanvas.width, rainCanvas.height);
+    rctx.font = FS + "px 'JetBrains Mono', monospace";
+    for (var i = 0; i < COLS.length; i++) {
+      var c = COLS[i];
+      var ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      rctx.fillStyle = Math.random() < 0.12 ? '#9dffc8' : 'rgba(0,244,142,0.42)';
+      rctx.fillText(ch, i * FS, c.y);
+      c.y += c.speed * FS;
+      if (c.y > rainCanvas.height + FS * 4 && Math.random() > 0.975) {
+        c.y = Math.random() * -200;
+        c.speed = 0.6 + Math.random() * 1.4;
+      }
+    }
+  }
+  if (!reduce) {
+    rainSize();
+    window.addEventListener('resize', rainSize);
+    rafId = requestAnimationFrame(rainStep);
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { cancelAnimationFrame(rafId); rafId = null; }
+      else if (!rafId) { rafId = requestAnimationFrame(rainStep); }
+    });
+  } else {
+    rainCanvas.remove();
+  }
 
   /* ---- boot sequence ---- */
   var boot = document.getElementById('boot');
